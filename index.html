@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlenderStudio 3D | Plataforma Educativa CAD - Ariel Cevallos 3E1</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div class="progress-bar-container no-print">
+        <div class="progress-bar-fill" id="reading-progress"></div>
+    </div>
+
+    <header class="top-bar no-print">
+        <div class="brand-badge">
+            <span class="blender-logo">🟠 BlenderStudio 3D</span>
+            <span class="course-tag">Aplicaciones Ofimáticas (CAD) • 3ro Bachillerato</span>
+        </div>
+        <div class="top-controls">
+            <button id="btn-theme" class="ctrl-btn" title="Cambiar Modo Claro / Oscuro">☀️ Modo Claro</button>
+            <button id="btn-font-dec" class="ctrl-btn" title="Reducir texto">A-</button>
+            <button id="btn-font-inc" class="ctrl-btn" title="Aumentar texto">A+</button>
+            <button id="btn-tts" class="ctrl-btn" title="Escuchar sección">🔊 Escuchar</button>
+        </div>
+    </header>
+
+    <!-- HERO BANNER CON CUBO 3D ANIMADO -->
+    <section class="hero-banner no-print">
+        <div class="hero-content">
+            <span class="pill-tag">✨ PLATAFORMA INTERACTIVA DE MODELADO 3D & CAD</span>
+            <h1>Fundamentos Teóricos y Prácticos de <span class="text-gradient">Blender 3D</span></h1>
+            <p>Aprende desde cero hasta nivel avanzado el espacio cartesiano (X, Y, Z), topología de mallas poligonales, transformaciones CAD y renderizado.</p>
+            <div class="hero-meta">
+                <span>👨‍🎓 <strong>Autor:</strong> Ariel Cevallos — Curso: <strong>3E1</strong></span>
+                <span>📚 <strong>Módulo:</strong> Aplicaciones Ofimáticas (CAD)</span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="scene-3d">
+                <div class="cube-3d">
+                    <div class="face front">Z+</div>
+                    <div class="face back">Z-</div>
+                    <div class="face right">X+</div>
+                    <div class="face left">X-</div>
+                    <div class="face top">Y+</div>
+                    <div class="face bottom">Y-</div>
+                </div>
+            </div>
+            <div class="axes-pills-mini">
+                <span class="tag-x">X Ancho</span>
+                <span class="tag-y">Y Profundidad</span>
+                <span class="tag-z">Z Altura</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="main-nav no-print">
+        <button class="nav-tab active" data-stage="aprender">
+            <span class="step-icon">1</span> Etapa 1: Teoría (3 Niveles CAD)
+        </button>
+        <button class="nav-tab" data-stage="practicar">
+            <span class="step-icon">2</span> Etapa 2: Laboratorio 3D Interactivo
+        </button>
+        <button class="nav-tab" data-stage="evaluar">
+            <span class="step-icon">3</span> Etapa 3: Evaluación Certificada (/10 pts)
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- ========================================================= -->
+        <!-- ETAPA 1: 3 NIVELES DE DIFICULTAD PROGRESIVOS (RÚBRICA CAD) -->
+        <!-- ========================================================= -->
+        <section id="stage-aprender" class="stage-view active no-print">
+            <div class="stage-intro">
+                <h2>📚 Investigación Teórica Progresiva en 3 Niveles (Enfoque CAD)</h2>
+                <p>Recorre los niveles <strong>Básico</strong>, <strong>Intermedio</strong> y <strong>Avanzado</strong> y marca tu avance antes de pasar al visor 3D.</p>
+            </div>
+
+            <!-- NIVEL 1: BÁSICO -->
+            <div class="level-banner level-basic">
+                <div>
+                    <span class="level-pill basic">🟢 NIVEL 1: BÁSICO</span>
+                    <h3>Arquitectura de la Interfaz, Navegación y Espacio Cartesiano 3D</h3>
+                </div>
+                <label class="level-check"><input type="checkbox" class="lvl-chk"> Marcar Nivel 1 completado</label>
+            </div>
+
+            <div class="cards-grid">
+                <article class="edu-card border-green card-3d-hover">
+                    <div class="card-badge green">Básico • Fundamentos</div>
+                    <h3>🟠 Introducción a Blender y CAD</h3>
+                    <p><strong>Definición:</strong> Suite de creación 3D gratuita y de código abierto (Open Source) multiplataforma aplicada al diseño técnico y modelado poligonal.</p>
+                    <ul>
+                        <li><strong>Motores integrados:</strong> Eevee (tiempo real) y Cycles (trazado de rayos fotorrealista).</li>
+                        <li><strong>Aplicaciones CAD/3D:</strong> Prototipado industrial, arquitectura, impresión 3D y simulación.</li>
+                    </ul>
+                </article>
+
+                <article class="edu-card border-green card-3d-hover">
+                    <div class="card-badge green">Básico • Entorno</div>
+                    <h3>🖥️ Arquitectura de la Interfaz</h3>
+                    <p>El espacio de trabajo se divide en cuatro editores principales:</p>
+                    <ul>
+                        <li><strong>3D Viewport:</strong> Área central donde modelas y visualizas la escena en perspectiva u ortogonal.</li>
+                        <li><strong>Outliner:</strong> Lista jerárquica de colecciones, objetos, cámaras y luces.</li>
+                        <li><strong>Properties:</strong> Panel técnico de dimensiones, modificadores y materiales.</li>
+                        <li><strong>Timeline:</strong> Línea de tiempo para fotogramas clave.</li>
+                    </ul>
+                </article>
+
+                <article class="edu-card border-green card-3d-hover">
+                    <div class="card-badge green">Básico • Coordenadas</div>
+                    <h3>📐 Espacio Cartesiano (X, Y, Z) y Navegación</h3>
+                    <p>Cada vértice en CAD se ubica mediante tres ejes perpendiculares:</p>
+                    <div class="axes-legend">
+                        <span class="tag-x">Eje X (Rojo): Ancho / Izquierda - Derecha</span>
+                        <span class="tag-y">Eje Y (Verde): Profundidad / Adelante - Atrás</span>
+                        <span class="tag-z">Eje Z (Azul): Altura / Arriba - Abajo</span>
+                    </div>
+                    <p class="mt-10"><small><strong>Mouse:</strong> Rueda central (MMB) rota • <kbd>Shift</kbd>+MMB desplaza • Rueda hace zoom.</small></p>
+                </article>
+            </div>
+
+            <!-- NIVEL 2: INTERMEDIO -->
+            <div class="level-banner level-inter mt-30">
+                <div>
+                    <span class="level-pill inter">🔵 NIVEL 2: INTERMEDIO</span>
+                    <h3>Primitivas, Transformaciones Geométricas y Topología de Mallas</h3>
+                </div>
+                <label class="level-check"><input type="checkbox" class="lvl-chk"> Marcar Nivel 2 completado</label>
+            </div>
+
+            <div class="cards-grid">
+                <article class="edu-card border-blue card-3d-hover">
+                    <div class="card-badge blue">Intermedio • Geometría Base</div>
+                    <h3>🧊 Objetos Primitivos (<kbd>Shift</kbd> + <kbd>A</kbd>)</h3>
+                    <p>Volúmenes geométricos iniciales para construir piezas complejas:</p>
+                    <div class="primitives-list">
+                        <span>📦 Cubo (Cube)</span>
+                        <span>🌐 Esfera UV</span>
+                        <span>🛢️ Cilindro</span>
+                        <span>🔺 Cono</span>
+                        <span>⬜ Plano</span>
+                        <span>🍩 Toroide</span>
+                    </div>
+                </article>
+
+                <article class="edu-card border-blue card-3d-hover">
+                    <div class="card-badge blue">Intermedio • Precisión CAD</div>
+                    <h3>🔄 Transformaciones Geométricas (G, R, S)</h3>
+                    <p>Permiten manipular con exactitud numérica cada pieza:</p>
+                    <ul>
+                        <li><strong>Mover (Grab - <kbd>G</kbd>):</strong> Traslada en X, Y o Z (ej. <kbd>G</kbd> + <kbd>Z</kbd> + <code>2</code>).</li>
+                        <li><strong>Rotar (Rotate - <kbd>R</kbd>):</strong> Gira en grados exactos sobre un eje.</li>
+                        <li><strong>Escalar (Scale - <kbd>S</kbd>):</strong> Redimensiona proporcionalmente o por eje.</li>
+                    </ul>
+                </article>
+
+                <article class="edu-card border-blue card-3d-hover">
+                    <div class="card-badge blue">Intermedio • Topología</div>
+                    <h3>🕸️ Modos (<kbd>Tab</kbd>) y Malla Poligonal</h3>
+                    <p><strong>Object Mode</strong> mueve la pieza entera; <strong>Edit Mode</strong> edita su topología interna:</p>
+                    <ul>
+                        <li><strong>Vértices (Tecla <kbd>1</kbd>):</strong> Puntos exactos en el espacio 3D.</li>
+                        <li><strong>Aristas (Tecla <kbd>2</kbd>):</strong> Segmentos rectos entre dos vértices.</li>
+                        <li><strong>Caras (Tecla <kbd>3</kbd>):</strong> Superficies cerradas (preferiblemente <em>quads</em> de 4 lados).</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- NIVEL 3: AVANZADO -->
+            <div class="level-banner level-adv mt-30">
+                <div>
+                    <span class="level-pill adv">🟠 NIVEL 3: AVANZADO</span>
+                    <h3>Modificadores No Destructivos, Flujo de Modelado CAD y Renderizado PBR</h3>
+                </div>
+                <label class="level-check"><input type="checkbox" class="lvl-chk"> Marcar Nivel 3 completado</label>
+            </div>
+
+            <div class="cards-grid-2">
+                <article class="edu-card border-orange card-3d-hover">
+                    <div class="card-badge orange">Avanzado • Flujo CAD</div>
+                    <h3>🛠️ Modificadores No Destructivos y Materiales PBR</h3>
+                    <p>En diseño técnico avanzado se trabaja sin destruir la malla base:</p>
+                    <ul>
+                        <li><strong>Mirror (Simetría):</strong> Replica automáticamente la geometría en los ejes X, Y o Z.</li>
+                        <li><strong>Bevel (Biselado):</strong> Suaviza aristas vivas para realismo mecánico e industrial.</li>
+                        <li><strong>Subdivision Surface:</strong> Suaviza mallas poligonales mediante interpolación.</li>
+                        <li><strong>Materiales PBR (Principled BSDF):</strong> Controla rugosidad (<em>Roughness</em>), metalicidad (<em>Metallic</em>) e iluminación realista.</li>
+                    </ul>
+                </article>
+
+                <article class="edu-card border-orange card-3d-hover">
+                    <div class="card-header-flex">
+                        <div>
+                            <div class="card-badge orange">Avanzado • Productividad</div>
+                            <h3>⌨️ Diccionario de Atajos CAD</h3>
+                        </div>
+                        <input type="text" id="shortcut-search" class="search-input-mini" placeholder="🔍 Filtrar tecla...">
+                    </div>
+                    <div class="shortcuts-grid" id="shortcuts-list">
+                        <div class="shortcut-item"><kbd>G / R / S</kbd><span>Mover / Rotar / Escalar</span></div>
+                        <div class="shortcut-item"><kbd>Tab</kbd><span>Object / Edit Mode</span></div>
+                        <div class="shortcut-item"><kbd>E</kbd><span>Extruir geometría</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl + R</kbd><span>Loop Cut (Cortes de bucle)</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl + B</kbd><span>Bevel (Biselar bordes)</span></div>
+                        <div class="shortcut-item"><kbd>Shift + D</kbd><span>Duplicar objeto</span></div>
+                        <div class="shortcut-item"><kbd>Shift + A</kbd><span>Agregar primitiva</span></div>
+                        <div class="shortcut-item"><kbd>F12</kbd><span>Renderizar escena</span></div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- TUTORIAL VISUAL CON TUS 4 IMÁGENES -->
+            <div class="edu-card border-purple mt-20">
+                <div class="card-badge purple">Práctica Guiada • Flujo Completo</div>
+                <h3>🏆 Caso Práctico: Construcción y Renderizado de Pieza 3D</h3>
+                <div class="tutorial-steps">
+                    <div class="step-card">
+                        <span class="step-num">Paso 1</span>
+                        <h4>Preparar Base (Nivel Básico)</h4>
+                        <p>Escala el cubo inicial en el eje vertical con <kbd>S</kbd> + <kbd>Z</kbd>.</p>
+                        <div class="img-container">
+                            <img src="img/paso1.png" alt="Paso 1" class="tutorial-img">
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">Paso 2</span>
+                        <h4>Topología (Nivel Intermedio)</h4>
+                        <p>Entra a <kbd>Tab</kbd> y aplica cortes con <kbd>Ctrl + R</kbd>.</p>
+                        <div class="img-container">
+                            <img src="img/paso2.png" alt="Paso 2" class="tutorial-img">
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">Paso 3</span>
+                        <h4>Extrusión (Nivel Intermedio)</h4>
+                        <p>Selecciona caras inferiores y extruye con <kbd>E</kbd>.</p>
+                        <div class="img-container">
+                            <img src="img/paso3.png" alt="Paso 3" class="tutorial-img">
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">Paso 4</span>
+                        <h4>Material y Render (Nivel Avanzado)</h4>
+                        <p>Configura material PBR y renderiza con <kbd>F12</kbd>.</p>
+                        <div class="img-container">
+                            <img src="img/paso4.png" alt="Paso 4" class="tutorial-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-footer-nav">
+                <button class="btn-primary next-stage-btn" data-next="practicar">Ir a Etapa 2: Laboratorio 3D Interactivo ➔</button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ETAPA 2: LABORATORIO 3D INTERACTIVO (THREE.JS CORREGIDO) -->
+        <!-- ========================================================= -->
+        <section id="stage-practicar" class="stage-view no-print">
+            <div class="stage-intro">
+                <h2>🕹️ Laboratorio 3D Interactivo de Blender</h2>
+                <p>Selecciona primitivas reales, activa la malla poligonal y experimenta con <kbd>G</kbd>, <kbd>R</kbd> y <kbd>S</kbd> en los ejes X, Y y Z. <em>(Arrastra el mouse sobre el visor para orbitar la cámara)</em>.</p>
+            </div>
+
+            <div class="edu-card border-orange">
+                <div class="card-badge orange">Actividad Práctica 1 • Motor 3D WebGL</div>
+                <h3>🎛️ Visor de Primitivas 3D y Transformaciones Espaciales</h3>
+                <div class="sim-workspace">
+                    <div class="sim-controls">
+                        <label>1. Figura Primitiva 3D:</label>
+                        <select id="sim-shape" class="custom-select">
+                            <option value="cube">📦 Cubo (Cube)</option>
+                            <option value="sphere">🌐 Esfera UV (UV Sphere)</option>
+                            <option value="torus">🍩 Toroide / Dona (Torus)</option>
+                            <option value="cone">🔺 Cono (Cone)</option>
+                            <option value="cylinder">🛢️ Cilindro (Cylinder)</option>
+                            <option value="icosahedron">💎 Icosaedro (Icosphere)</option>
+                        </select>
+
+                        <label>2. Modo de Visualización:</label>
+                        <button id="btn-wireframe" class="ctrl-btn full-width">🕸️ Alternar Malla (Wireframe)</button>
+
+                        <label>3. Eje Cartesiano Activo:</label>
+                        <div class="axis-selector">
+                            <button class="axis-chip active-x" data-axis="X">Eje X (Rojo)</button>
+                            <button class="axis-chip" data-axis="Y">Eje Y (Verde)</button>
+                            <button class="axis-chip" data-axis="Z">Eje Z (Azul)</button>
+                        </div>
+
+                        <div class="slider-box">
+                            <div class="slider-header"><span>Mover (Grab - G)</span><strong id="lbl-move">0.0</strong></div>
+                            <input type="range" id="rng-move" min="-2.2" max="2.2" step="0.1" value="0">
+                        </div>
+
+                        <div class="slider-box">
+                            <div class="slider-header"><span>Rotar (Rotate - R)</span><strong id="lbl-rot">0°</strong></div>
+                            <input type="range" id="rng-rot" min="0" max="360" step="1" value="0">
+                        </div>
+
+                        <div class="slider-box">
+                            <div class="slider-header"><span>Escalar (Scale - S)</span><strong id="lbl-scale">100%</strong></div>
+                            <input type="range" id="rng-scale" min="40" max="170" step="5" value="100">
+                        </div>
+
+                        <div class="checkbox-auto">
+                            <label><input type="checkbox" id="chk-autorotate" checked> 🔄 Auto-rotación suave 3D</label>
+                        </div>
+
+                        <button id="btn-sim-reset" class="btn-secondary full-width">🔄 Reiniciar Escena 3D</button>
+                    </div>
+
+                    <div class="sim-viewport" id="threejs-container">
+                        <div class="viewport-top-tag">3D Viewport • Perspectiva CAD</div>
+                        <div class="viewport-hud" id="sim-hud">Figura: Cubo | Eje X | Pos: 0.0 | Rot: 0° | Escala: 100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="edu-card border-purple mt-20">
+                <div class="card-badge purple">Actividad Práctica 2</div>
+                <h3>⌨️ Simulador de Atajos de Teclado en Vivo</h3>
+                <p>Haz clic en los botones o presiona las teclas en tu teclado físico:</p>
+                <div class="keyboard-sim-area">
+                    <div class="virtual-keys">
+                        <button class="v-key" data-key="G">G</button>
+                        <button class="v-key" data-key="R">R</button>
+                        <button class="v-key" data-key="S">S</button>
+                        <button class="v-key" data-key="E">E</button>
+                        <button class="v-key" data-key="TAB">Tab</button>
+                        <button class="v-key" data-key="X">X</button>
+                    </div>
+                    <div class="key-feedback-screen" id="key-feedback">
+                        <span class="key-icon">💡</span>
+                        <div>
+                            <h4>Esperando comando...</h4>
+                            <p>Presiona una tecla arriba para ver su acción en Blender.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-footer-nav space-between">
+                <button class="btn-secondary next-stage-btn" data-next="aprender">⬅️ Volver a los 3 Niveles</button>
+                <button class="btn-primary next-stage-btn" data-next="evaluar">Ir a Etapa 3: Evaluación Certificada ➔</button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ETAPA 3: EVALUACIÓN CON NOTA MÍNIMA 7.0 Y PDF -->
+        <!-- ========================================================= -->
+        <section id="stage-evaluar" class="stage-view">
+            <div class="stage-intro no-print">
+                <h2>📝 Evaluación Final Certificada (Nota Mínima de Aprobación: 7.0 / 10.0)</h2>
+                <p>Registra tus datos completos, responde las 10 preguntas sobre los 3 niveles y descarga o imprime tu certificado en PDF.</p>
+            </div>
+
+            <div class="edu-card border-green no-print">
+                <div class="student-register-box">
+                    <h3>🧑‍🎓 Registro Obligatorio del Estudiante</h3>
+                    <p>Ingresa tu nombre completo y curso antes de iniciar o calificar la evaluación:</p>
+                    <div class="student-inputs-grid">
+                        <div class="input-group">
+                            <label for="student-firstname">Nombre *</label>
+                            <input type="text" id="student-firstname" placeholder="Ej: Carlos" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="student-lastname">Apellido *</label>
+                            <input type="text" id="student-lastname" placeholder="Ej: Mendoza" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="student-course">Curso / Paralelo *</label>
+                            <input type="text" id="student-course" placeholder="Ej: 3E1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="quiz-form" class="mt-20">
+                    <div id="all-questions-container"></div>
+                    <div class="quiz-actions">
+                        <button type="submit" class="btn-primary large-btn">✅ Calificar Evaluación (/10 pts)</button>
+                        <button type="button" id="btn-reset-quiz" class="btn-secondary">🔄 Reiniciar Examen</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- CERTIFICADO / REPORTE OFICIAL IMPRIMIBLE EN PDF -->
+            <div id="evaluation-result-panel" class="certificate-wrapper hidden">
+                <div class="certificate-paper" id="printable-certificate">
+                    <div class="cert-header">
+                        <span class="cert-logo">🟠 BLENDERSTUDIO 3D • MÓDULO CAD</span>
+                        <span class="cert-date" id="cert-date-lbl">Fecha: --/--/----</span>
+                    </div>
+                    
+                    <h2 class="cert-main-title" id="cert-doc-heading">CERTIFICADO DE APROBACIÓN ACADÉMICA</h2>
+                    <p class="cert-subtitle">Asignatura: Aplicaciones Ofimáticas (CAD) • Tercero de Bachillerato</p>
+                    
+                    <div class="cert-student-info">
+                        <p>Se certifica que el/la estudiante:</p>
+                        <h1 class="cert-student-name" id="cert-student-fullname">NOMBRE Y APELLIDO</h1>
+                        <p class="cert-student-course">Curso / Paralelo: <strong id="cert-student-course-lbl">3E1</strong></p>
+                    </div>
+
+                    <div class="cert-score-box">
+                        <div class="score-circle" id="cert-score-circle">
+                            <span id="score-number">0.0</span>
+                            <small>/ 10.0 pts</small>
+                        </div>
+                        <div class="cert-status-text">
+                            <span class="status-badge-cert" id="cert-pass-badge">ESTADO: APROBADO</span>
+                            <h3 id="score-message-title">Resultado</h3>
+                            <p id="score-details">Has acertado X de 10 preguntas (Nota mínima requerida: 7.0 / 10.0).</p>
+                        </div>
+                    </div>
+
+                    <div id="wrong-answers-feedback" class="feedback-list no-print"></div>
+
+                    <div class="cert-footer">
+                        <div class="cert-sign">
+                            <div class="sign-line"></div>
+                            <p><strong>Ariel Cevallos — 3E1</strong></p>
+                            <small>Autor de la Aplicación Web Educativa</small>
+                        </div>
+                        <div class="cert-seal" id="cert-seal-box">
+                            <span id="cert-seal-text">✔ APROBADO (≥ 7.0)</span>
+                            <small>Fundamentos 3D Blender CAD</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pdf-actions-bar no-print">
+                    <button id="btn-print-pdf" class="btn-primary large-btn">🖨️ Descargar / Imprimir Certificado en PDF</button>
+                </div>
+            </div>
+
+            <div class="stage-footer-nav no-print">
+                <button class="btn-secondary next-stage-btn" data-next="practicar">⬅️ Volver al Laboratorio 3D</button>
+            </div>
+        </section>
+
+        <!-- CRÉDITOS -->
+        <footer class="credits-section no-print">
+            <div class="credits-grid">
+                <div>
+                    <h4>📌 Créditos del Proyecto</h4>
+                    <p><strong>Autor:</strong> Ariel Cevallos — Curso: <strong>3E1</strong></p>
+                    <p><strong>Asignatura:</strong> Aplicaciones Ofimáticas (CAD) • Tercero de Bachillerato</p>
+                    <p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript, Three.js y GitHub Pages</p>
+                </div>
+                <div>
+                    <h4>📖 Referencias Bibliográficas</h4>
+                    <ul>
+                        <li>Documentación Oficial de Blender Foundation (<em>docs.blender.org</em>)</li>
+                        <li>Manual de Modelado Poligonal y Diseño Asistido por Computadora (CAD)</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
